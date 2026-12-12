@@ -74,7 +74,7 @@ function loadPois() { return POIS ||= fetch(DATA + 'pois.json').then(r => r.ok ?
   const iC = ix('Colegio'), iI = ix('Instituto'), iU = ix('Universidad');
   // En OpenStreetMap los institutos y algunas facultades están como «colegio»: se reclasifican por el nombre
   return { cats, p: d.p.map(([n, c, la, lo, ri, km]) => { if (c === iC || c === iI) { if (/\b(I\.?\s?E\.?\s?S\.?|Instituto|Educaci[oó]n Secundaria|Bachillerato|Formaci[oó]n Profesional|C\.?I\.?F\.?P)\b/i.test(n)) c = iI; else if (/\b(Facultad|Universidad|Escuela T[eé]cnica|E\.?T\.?S\.?I|Campus)\b/i.test(n)) c = iU; }
-    return { n, c, la: la / 1e5, lo: lo / 1e5, s: norm(n), ri, km }; }).concat((typeof EXTRA_POIS !== 'undefined' ? EXTRA_POIS : []).map(x => ({ n: x.n, c: ix(x.c), la: x.la, lo: x.lo, s: norm(x.n) }))), iMine: ix('Tus sitios') }; }).catch(() => (POIS = null)); }
+    return { n, c, la: la / 1e5, lo: lo / 1e5, s: norm(n), ri, km }; }).concat((typeof EXTRA_POIS !== 'undefined' ? EXTRA_POIS : []).map(x => ({ n: x.n, c: ix(x.c), la: x.la, lo: x.lo, s: norm(x.n + ' ' + (x.alt || '')) }))), iMine: ix('Tus sitios') }; }).catch(() => (POIS = null)); }
 // Sitios que guarda la persona (lo que falta en el mapa: «iglesia de mi pueblo», «casa de mi madre»…)
 const mySites = () => store.get('sitios', []);
 function saveSite(n, la, lo) { const L = mySites().filter(x => norm(x.n) !== norm(n)); L.unshift({ n, la: +la.toFixed(5), lo: +lo.toFixed(5) }); store.set('sitios', L.slice(0, 50)); }
