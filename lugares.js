@@ -39,5 +39,7 @@ const LUGARES = [
 // Sitios que no están (o no bien) en OpenStreetMap; entran en el buscador
 const EXTRA_POIS = [
   { n: 'Monumento a Joselito el Gallo', c: 'Monumento', la: 37.33618, lo: -6.02648 },
-  { n: 'Mirador de la Cornisa del Aljarafe (Gelves)', c: 'Mirador', la: 37.34378, lo: -6.03052 }
+  { n: 'Mirador de la Cornisa del Aljarafe (Gelves)', c: 'Mirador', la: 37.34378, lo: -6.03052 },
+  { n: 'Iglesia de Santa María de Gracia (Gelves)', c: 'Iglesia', la: 37.33844, lo: -6.02735 },
+  { n: 'Puerto Gelves', c: 'Puerto deportivo', la: 37.34030, lo: -6.02366 }
 ];

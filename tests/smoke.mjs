@@ -49,6 +49,16 @@ await prueba('Portada', async page => {
   const n = await page.$$eval('.sheet .lugar', e => e.length); if (n < 5) throw new Error('pocos lugares recomendados: ' + n);
 });
 
+await prueba('Recientes', async page => {
+  await page.goto(BASE + '#/ruta');
+  await page.evaluate(() => localStorage.setItem('ctas.recentRoutes', JSON.stringify([{ label: 'Gelves → ', q: { o: 'n:1' } }].concat([1, 2, 3, 4, 5].map(i => ({ label: 'A' + i + ' → B', q: { o: 'n:3132', d: 'n:3180' } }))))));
+  await page.reload(); await visible(page, '#recbox');
+  const vis = () => page.$$eval('#recbox .li', l => l.filter(x => !x.hidden).length);
+  if (await vis() !== 3) throw new Error('deberían verse 3 recientes y no ' + await vis());
+  await page.click('#recmore'); if (await vis() !== 5) throw new Error('«Ver más» no muestra todos');
+  await page.click('#recbox .recx'); if (await page.evaluate(() => JSON.parse(localStorage.getItem('ctas.recentRoutes')).length) !== 5) throw new Error('la ✕ no borra');
+});
+
 await prueba('Ruta Alcalá → Gelves', async page => {
   await page.goto(BASE + `#/ruta?o=n:3132&d=n:3180&f=${F}&h=10:00`);
   await visible(page, '#opts .opt[data-i]', 40000);

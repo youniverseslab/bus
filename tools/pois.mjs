@@ -17,7 +17,7 @@ const CATS = [
   ['building', 'university', 'Universidad'], ['building', 'school', 'Colegio'], ['building', 'college', 'Instituto'], ['amenity', 'kindergarten', 'Guardería'], ['amenity', 'language_school', 'Academia'], ['amenity', 'music_school', 'Conservatorio'],
   ['healthcare', 'centre', 'Centro de salud'], ['healthcare', 'hospital', 'Hospital'], ['amenity', 'fire_station', 'Bomberos'], ['amenity', 'social_facility', 'Servicios sociales'],
   ['office', 'government', 'Oficina pública'], ['office', 'employment_agency', 'Oficina de empleo'], ['amenity', 'bank', 'Banco'], ['amenity', 'fuel', 'Gasolinera'], ['amenity', 'dentist', 'Dentista'],
-  ['tourism', 'viewpoint', 'Mirador'], ['tourism', 'picnic_site', 'Merendero'], ['leisure', 'nature_reserve', 'Espacio natural'], ['boundary', 'protected_area', 'Espacio natural'],
+  ['tourism', 'viewpoint', 'Mirador'], ['tourism', 'picnic_site', 'Merendero'], ['leisure', 'marina', 'Puerto deportivo'], ['leisure', 'nature_reserve', 'Espacio natural'], ['boundary', 'protected_area', 'Espacio natural'],
   ['leisure', 'garden', 'Jardín'], ['historic', 'castle', 'Castillo'], ['historic', 'monument', 'Monumento'], ['historic', 'archaeological_site', 'Yacimiento'], ['historic', 'ruins', 'Yacimiento'],
   ['tourism', 'zoo', 'Zoo'], ['tourism', 'theme_park', 'Parque temático'], ['tourism', 'camp_site', 'Camping'], ['leisure', 'playground', 'Parque infantil'], ['tourism', 'information', 'Información turística'],
   ['leisure', 'dog_park', 'Parque canino'], ['leisure', 'fitness_centre', 'Gimnasio'], ['leisure', 'sports_hall', 'Pabellón'], ['leisure', 'swimming_pool', 'Piscina'],

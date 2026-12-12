@@ -45,7 +45,7 @@ function townIn(q) {
   return null;
 }
 // Sitios de interés (OpenStreetMap, se actualizan cada noche)
-const CAT_WORDS = { 'Iglesia': ['iglesia', 'parroquia', 'capilla', 'ermita', 'templo', 'basilica', 'catedral', 'convento'], 'Mercado': ['mercado', 'mercado de abastos', 'abastos'],
+const CAT_WORDS = { 'Puerto deportivo': ['puerto', 'puerto deportivo', 'marina', 'embarcadero', 'darsena'], 'Iglesia': ['iglesia', 'parroquia', 'capilla', 'ermita', 'templo', 'basilica', 'catedral', 'convento'], 'Mercado': ['mercado', 'mercado de abastos', 'abastos'],
   'Hospital': ['hospital'], 'Centro de salud': ['centro de salud', 'ambulatorio', 'consultorio', 'medico', 'clinica'], 'Farmacia': ['farmacia'], 'Ayuntamiento': ['ayuntamiento', 'ayto'],
   'Colegio': ['colegio', 'cole', 'escuela', 'ceip', 'primaria', 'concertado'], 'Universidad': ['universidad', 'facultad', 'escuela tecnica', 'etsi', 'campus', 'uni', 'universitario'], 'Instituto': ['instituto', 'ies', 'i e s', 'secundaria', 'bachillerato', 'formacion profesional', 'fp'], 'Bomberos': ['bomberos', 'parque de bomberos'], 'Servicios sociales': ['servicios sociales', 'residencia', 'residencia de mayores', 'centro de dia', 'albergue'],
   'Oficina pública': ['oficina publica', 'organismo publico', 'administracion', 'oficina'], 'Oficina de empleo': ['oficina de empleo', 'empleo'], 'Banco': ['banco', 'cajero'], 'Gasolinera': ['gasolinera'], 'Dentista': ['dentista', 'clinica dental'],
