@@ -76,8 +76,8 @@ function loadPois() { return POIS ||= fetch(DATA + 'pois.json').then(r => r.ok ?
   return { cats, p: d.p.map(([n, c, la, lo, ri, km]) => { if (c === iC || c === iI) { if (/\b(I\.?\s?E\.?\s?S\.?|Instituto|Educaci[oó]n Secundaria|Bachillerato|Formaci[oó]n Profesional|C\.?I\.?F\.?P)\b/i.test(n)) c = iI; else if (/\b(Facultad|Universidad|Escuela T[eé]cnica|E\.?T\.?S\.?I|Campus)\b/i.test(n)) c = iU; }
     return { n, c, la: la / 1e5, lo: lo / 1e5, s: norm(n), ri, km }; }), iMine: ix('Tus sitios') }; }).then(P => { if (!P) return P;
     // Sitios añadidos a mano (plano oficial, lo que falta en OpenStreetMap): sustituyen al duplicado cercano del mismo tipo
-    const ex = (typeof EXTRA_POIS !== 'undefined' ? EXTRA_POIS : []).map(x => ({ n: x.n, c: P.cats.indexOf(x.c) >= 0 ? P.cats.indexOf(x.c) : (P.cats.push(x.c), P.cats.length - 1), la: x.la, lo: x.lo, s: norm(x.n + ' ' + (x.alt || '')) }));
-    P.p = P.p.filter(p => !ex.some(e => e.c === p.c && Math.abs(e.la - p.la) < 0.0008 && Math.abs(e.lo - p.lo) < 0.001 && dist(e.la, e.lo, p.la, p.lo) < 80)).concat(ex);
+    const ex = (typeof EXTRA_POIS !== 'undefined' ? EXTRA_POIS : []).map(x => ({ n: x.n, c: P.cats.indexOf(x.c) >= 0 ? P.cats.indexOf(x.c) : (P.cats.push(x.c), P.cats.length - 1), la: x.la, lo: x.lo, s: norm(x.n + ' ' + (x.alt || '')), b: norm(x.n.replace(/\s*\(.*\)/, '')), j: 1 }));
+    P.p = P.p.filter(p => !ex.some(e => (e.c === p.c || (p.s && (e.s.includes(p.s) || p.s.includes(e.b)))) && Math.abs(e.la - p.la) < 0.0008 && Math.abs(e.lo - p.lo) < 0.001 && dist(e.la, e.lo, p.la, p.lo) < 80)).concat(ex);
     return P; }).catch(() => (POIS = null)); }
 // Sitios que guarda la persona (lo que falta en el mapa: «iglesia de mi pueblo», «casa de mi madre»…)
 const mySites = () => store.get('sitios', []);
@@ -112,7 +112,7 @@ async function searchPois(q, { limit = 8 } = {}) {
   const ref = town || pos || { la: SEVILLA[0], lo: SEVILLA[1] }, maxD = town ? 3500 : 45000;
   const out = [];
   const mine = mySites().map(x => ({ n: x.n, c: P.iMine, la: x.la, lo: x.lo, s: norm(x.n), mine: 1 }));
-  const qW = norm(q).split(' ').filter(w => w && !STOPW.has(w));
+  const qW = norm(q).split(' ').filter(w => w && !STOPW.has(w)), qn = norm(q).trim();
   for (const p of mine) if (qW.length && qW.every(w => p.s.includes(w))) out.push({ p, d: dist(ref.la, ref.lo, p.la, p.lo), score: -1 });
   for (const p of P.p) {
     // vías verdes y corredores verdes valen para ir a pie y en bici
@@ -122,10 +122,10 @@ async function searchPois(q, { limit = 8 } = {}) {
     if (!p.n && !catHit.size) continue;
     const d = dist(ref.la, ref.lo, p.la, p.lo); if (d > maxD) continue;
     // el nombre contiene el tipo buscado («Centro de Salud…») → antes que clínicas privadas u otros
-    out.push({ p, d, score: (nameWords.length && p.s.startsWith(nameWords[0]) ? 0 : 1) + (matched.length && !matched.some(m => p.s.includes(m)) ? 2 : 0) });
+    out.push({ p, d, top: nameWords.length ? (qn.length > 3 && p.s.includes(qn) ? 2 : 0) + (p.j ? 1 : 0) : 0, score: (nameWords.length && p.s.startsWith(nameWords[0]) ? 0 : 1) + (matched.length && !matched.some(m => p.s.includes(m)) ? 2 : 0) });
   }
   // por tipo: primero los que llevan el tipo en el nombre, y dentro, por cercanía
-  out.sort((a, b) => (b.p.mine || 0) - (a.p.mine || 0) || (catHit.size ? (a.score >= 2) - (b.score >= 2) : a.score - b.score) || a.d - b.d);
+  out.sort((a, b) => (b.p.mine || 0) - (a.p.mine || 0) || (b.top || 0) - (a.top || 0) || (catHit.size ? (a.score >= 2) - (b.score >= 2) : a.score - b.score) || a.d - b.d);
   const where = town ? `del centro de ${NET.nucleos[town.c]?.[0] || ''}` : pos ? 'de ti' : 'del centro de Sevilla';
   const res = out.slice(0, limit).map(({ p, d }) => { const isR = p.ri != null, cat = isR && /v[ií]a verde|corredor verde/i.test(p.n) ? 'Vía verde (a pie y en bici)' : P.cats[p.c];
     return { type: 'p', code: `p:${p.la.toFixed(5)},${p.lo.toFixed(5)}`, label: p.n || cat, sub: [p.n ? cat : '', isR && p.km ? `${String(p.km).replace('.', ',')} km` : '', `${isR ? 'empieza a ' : ''}${fmtDist(d)} ${where}`].filter(Boolean).join(' · '), ico: isR ? (cat === 'Sendero' ? '' + ic('hike') + '' : '' + ic('bike') + '') : '' + ic('pin') + '', la: p.la, lo: p.lo, ri: p.ri, km: p.km, cat }; });
