@@ -25,15 +25,9 @@ Web app para el móvil que combina **buses del Consorcio de Transportes del Áre
 | GTFS Renfe Cercanías (`ssl.renfe.com`, núcleo de Sevilla) | Planificador |
 | GTFS Renfe AVE/Larga/Media Distancia (`ssl.renfe.com`) y ALSA (MobilityData/NAP) | Planificador: sólo los viajes que pasan por el área de Sevilla, recortados a Andalucía |
 
-La Action `.github/workflows/datos.yml` se ejecuta **cada día** y también cuando cambias `tools/`. Hace lo siguiente:
+Los horarios se actualizan solos **cada día**: se descargan los GTFS, se genera la red de paradas, las líneas y los horarios de las próximas 3 semanas, y la web se vuelve a publicar con los datos nuevos.
 
-1. Descarga los GTFS.
-2. Genera `data/` con `tools/build-data.mjs`: la red de paradas, las líneas y un fichero de horarios por día para las próximas 3 semanas.
-3. Hace commit si hay cambios, y GitHub Pages se vuelve a publicar solo.
-
-Si una fuente falla, no se toca nada y se mantienen los datos anteriores. Si un operador deja de publicar fechas (por ejemplo, el Metro tiene datos hasta el 31/12/2026), se usa su último horario del mismo día de la semana y la app avisa de que es un horario estimado.
-
-Para forzar una actualización: pestaña **Actions** → «Actualizar datos de horarios» → **Run workflow**.
+Si una fuente falla, se mantienen los datos anteriores. Si un operador deja de publicar fechas (por ejemplo, el Metro tiene datos hasta el 31/12/2026), se usa su último horario del mismo día de la semana y la app avisa de que es un horario estimado.
 
 ## Estructura
 
@@ -52,10 +46,6 @@ Para forzar una actualización: pestaña **Actions** → «Actualizar datos de h
 - Los transbordos andando se estiman en línea recta corregida, a unos 4,5 km/h.
 - Esta app **no es oficial**. Ante cualquier duda, consulta https://siu.ctas.ctan.es o llama al 955 038 665.
 
-## Cómo se publica
+## Calidad
 
-1. Los cambios se suben a la rama `dev`.
-2. La acción **Pruebas y publicación** (`.github/workflows/pruebas.yml`) abre la web en un navegador y recorre las pantallas principales (`tests/smoke.mjs`): portada, rutas de día y de noche, Líneas, Paradas, Mapa, Más e inglés.
-3. Solo si todas las pruebas salen bien, los cambios pasan a `main` y GitHub Pages los publica. Si algo falla, no se publica nada y quedan capturas de pantalla del fallo en la acción.
-
-Para pasar las pruebas en tu ordenador: `npm i --no-save playwright && npx playwright install chromium && node tests/smoke.mjs`.
+Antes de publicar cualquier cambio, unas pruebas automáticas abren la web en un navegador y recorren las pantallas principales: portada, rutas de día y de noche, Líneas, Paradas, Mapa, Más y la versión en inglés. Si algo falla, el cambio no se publica.
