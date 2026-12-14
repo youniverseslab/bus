@@ -6,7 +6,7 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open('shell-' + VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== KEEP && !k.endsWith(VERSION)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => /^(shell|data|lib)-v\d+$/.test(k) && !k.endsWith(VERSION)) /* solo las copias de esta app: la dirección es compartida */.map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 const KEEP = 'datos-fijos';
 // Se quedan como mucho 30 ficheros de horarios y 2 versiones de la red
