@@ -1,12 +1,12 @@
 // Service worker: la app funciona sin conexión con lo último consultado.
-const VERSION = 'v72';
-const SHELL = ['./', './index.html', './i18n.js?v=72', './js/base.js?v=72', './js/buscar.js?v=72', './js/navegacion.js?v=72', './js/ruta.js?v=72', './js/lineas.js?v=72', './js/mapa.js?v=72', './js/vistas.js?v=72', './js/arranque.js?v=72', './lugares.js?v=72', './router.js?v=72', './manifest.webmanifest', './icon.svg', './icon-192.png', './apple-touch-icon.png'];
+const VERSION = 'v73';
+const SHELL = ['./', './index.html', './i18n.js?v=73', './js/base.js?v=73', './js/buscar.js?v=73', './js/navegacion.js?v=73', './js/ruta.js?v=73', './js/lineas.js?v=73', './js/mapa.js?v=73', './js/vistas.js?v=73', './js/arranque.js?v=73', './lugares.js?v=73', './router.js?v=73', './manifest.webmanifest', './icon.svg', './icon-192.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open('shell-' + VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== KEEP && !k.endsWith(VERSION)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => /^(shell|data|lib)-v\d+$/.test(k) && !k.endsWith(VERSION)) /* solo las copias de esta app: la dirección es compartida */.map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 const KEEP = 'datos-fijos';
 // Se quedan como mucho 30 ficheros de horarios y 2 versiones de la red
@@ -28,8 +28,5 @@ self.addEventListener('fetch', e => {
       .catch(() => caches.match(req, { ignoreSearch: url.origin === location.origin })));
     return;
   }
-  // Librerías: primero caché (las teselas de OpenStreetMap no se guardan, por su política de uso)
-  if (url.hostname === 'cdnjs.cloudflare.com') {
-    e.respondWith(caches.match(req).then(m => m || fetch(req).then(r => put('lib', req, r))));
-  }
+  // Las librerías (lib/) van con la app. Las teselas de OpenStreetMap no se guardan, por su política de uso.
 });

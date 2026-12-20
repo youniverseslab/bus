@@ -34,6 +34,7 @@ Si una fuente falla, se mantienen los datos anteriores. Si un operador deja de p
 - `index.html`: estructura de la página y estilos.
 - `js/`: la aplicación, dividida por partes (base, buscar, navegacion, ruta, lineas, mapa, vistas, arranque). Se cargan en ese orden.
 - `lugares.js`: lugares recomendados (ideas para salir).
+- `lib/`: Leaflet 1.9.4 (mapa), jsPDF 2.5.1 y jsPDF-AutoTable 3.8.2 (PDF), copias de npm con sus licencias; antes venían de cdnjs. Solo las teselas del mapa (OpenStreetMap) siguen viniendo de fuera.
 - `tests/`: pruebas automáticas que se pasan antes de publicar.
 - `router.js`: el planificador de rutas (algoritmo RAPTOR, se ejecuta en el móvil).
 - `tools/gtfs-core.js`: procesa los GTFS.

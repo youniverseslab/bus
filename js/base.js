@@ -11,11 +11,11 @@ const API = `https://api.ctan.es/v1/Consorcios/${CONSORCIO}/`;
 const OFICIAL = 'https://siu.ctas.ctan.es/';
 const DATA = 'data/';
 const H = 3600e3, DAY = 24 * H;
-const CDN = {
-  leafletCss: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css',
-  leafletJs: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',
-  jspdf: 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
-  autotable: 'https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js'
+const LIB = { // librerías dentro del repositorio (lib/), copias idénticas a las de npm
+  leafletCss: 'lib/leaflet/leaflet.css',
+  leafletJs: 'lib/leaflet/leaflet.js',
+  jspdf: 'lib/jspdf.umd.min.js',
+  autotable: 'lib/jspdf.plugin.autotable.min.js'
 };
 const SEVILLA = [37.3891, -5.9845];
 const CENTROS = { '3225': [37.3886, -5.9953] }; // Sevilla: Plaza Nueva
@@ -46,8 +46,8 @@ async function api(path, { ttl = 0 } = {}) {
 const loaded = {};
 function loadScript(src) { return loaded[src] ||= new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => { delete loaded[src]; rej(new Error('No se pudo cargar una librería (¿sin conexión?)')); }; document.head.appendChild(s); }); }
 function loadCss(href) { return loaded[href] ||= new Promise(res => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; l.onload = res; l.onerror = res; document.head.appendChild(l); }); }
-async function getLeaflet() { await Promise.all([loadCss(CDN.leafletCss), loadScript(CDN.leafletJs)]); return window.L; }
-async function jsPDF() { await loadScript(CDN.jspdf); await loadScript(CDN.autotable); return window.jspdf.jsPDF; }
+async function getLeaflet() { await Promise.all([loadCss(LIB.leafletCss), loadScript(LIB.leafletJs)]); return window.L; }
+async function jsPDF() { await loadScript(LIB.jspdf); await loadScript(LIB.autotable); return window.jspdf.jsPDF; }
 const toMin = t => { const m = /^(\d{1,2}):(\d{2})/.exec(t || ''); return m ? +m[1] * 60 + +m[2] : null; };
 const fmt = m => String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(((m % 60) + 60) % 60).padStart(2, '0');
 const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
