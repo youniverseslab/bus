@@ -50,3 +50,14 @@ Si una fuente falla, se mantienen los datos anteriores. Si un operador deja de p
 ## Calidad
 
 Antes de publicar cualquier cambio, unas pruebas automáticas abren la web en un navegador y recorren las pantallas principales: portada, rutas de día y de noche, Líneas, Paradas, Mapa, Más y la versión en inglés. Si algo falla, el cambio no se publica.
+
+## Licencia
+
+El código de Ruta Verde es software libre: puedes usarlo, estudiarlo, modificarlo y compartirlo bajo los términos de la [GNU General Public License, versión 3 o posterior](LICENSE). Si distribuyes una versión modificada, también debe ser software libre bajo la misma licencia y con su código disponible.
+
+Copyright © 2026 YOUNIVERSES. El nombre, el logotipo y la marca Ruta Verde y YOUNIVERSES no forman parte de la licencia: no se pueden usar sin permiso (por ejemplo, para presentar como oficial una versión modificada).
+
+Lo de terceros conserva su propia licencia:
+
+- `lib/`: Leaflet, jsPDF y jsPDF-AutoTable, con sus licencias en esa carpeta.
+- Los horarios, paradas y líneas de `data/` salen de los datos abiertos de cada operador (tabla de fuentes de arriba) y siguen sus condiciones de uso. Los lugares (`data/pois.json`) y el mapa son © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL).
